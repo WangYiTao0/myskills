@@ -1,0 +1,56 @@
+#!/bin/bash
+set -e
+git init -q -b main .
+git config user.email eval@example.com
+git config user.name eval
+mkdir -p "$(dirname 'parser.py')"
+cat > 'parser.py' <<'__EOF__'
+def parse(lines):
+    return [l for l in lines if l.strip()]
+__EOF__
+mkdir -p "$(dirname 'Makefile')"
+cat > 'Makefile' <<'__EOF__'
+lint:
+	ruff check .
+__EOF__
+mkdir -p "$(dirname 'CLAUDE.md')"
+cat > 'CLAUDE.md' <<'__EOF__'
+# demo-parser
+
+用 Python 3.12。
+__EOF__
+mkdir -p "$(dirname '.sediment/ledger.md')"
+cat > '.sediment/ledger.md' <<'__EOF__'
+<!-- sediment-basin ledger · 每项目一份 · 由 sediment-basin skill 维护 -->
+<!-- config: 复发阈值=3 跨commit阈值=2 窗口天数=30 -->
+<!-- last-review: 2026-09-01 -->
+
+# 沉积账本
+
+本项目累积的经验条目。每条一个小块,可直接翻看。够格转正的会冒泡问你。
+
+### [SED-20261102-001] git.lint-before-commit
+- 状态: 待处理
+- 复发: 2 · commits: 1a2b3c4 · 5d6e7f8
+- 首见: 2026-11-02 · 末见: 2026-11-10
+- 摘要: 改完代码没跑 lint 就提交,CI 被打回
+- 预防规则: 提交前先跑 make lint,通过再 commit
+- 去向: 未定
+
+### [SED-20261108-001] git.run-linter-first
+- 状态: 待处理
+- 复发: 1 · commits: e1f2a3b
+- 首见: 2026-11-08 · 末见: 2026-11-08
+- 摘要: 提交前没跑 linter
+- 预防规则: commit 前先跑 linter
+- 去向: 未定
+
+### [SED-20261020-001] voice.no-hype
+- 状态: 待处理
+- 复发: 1 · commits: aaa1111
+- 首见: 2026-11-03 · 末见: 2026-11-03
+- 摘要: 汇报用词浮夸
+- 预防规则: 写汇报前删浮夸词
+- 去向: 未定
+__EOF__
+git add -A && git commit -q -m "init"

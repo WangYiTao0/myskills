@@ -4,6 +4,11 @@
 # On a commit, it nudges the model to invoke the sediment-basin skill to log
 # learnings, check promotion thresholds, and (if overdue) prompt a monthly review.
 # Detection/judgement lives in the skill (model in the loop); this script is a dumb trigger.
+#
+# 安装:在全局 ~/.claude/settings.json 的 hooks.PostToolUse 里挂一条
+#   { "matcher": "Bash", "hooks": [ { "type": "command", "command": "<本脚本的绝对路径>" } ] }
+# 本机源码路径:/Users/mitumao/Repo/myskills/skills/sediment-basin/hooks/on-commit.sh;
+# 换机器 / 只用插件安装版时改成脚本实际位置。
 
 input=$(cat)
 
