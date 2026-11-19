@@ -1,6 +1,7 @@
 ---
 name: ppt-design-principles
-description: 《写给大家看的设计书》(Robin Williams) 的设计原则浓缩版,用于 PPT/演示文稿场景。当用户做 PPT 时说"这页看起来乱/不对/不好看但不知道为什么"、"帮我优化版式"、"为什么这页不好看"、"对齐/对比/重复/亲密性怎么用"、或要求"按设计原则做 PPT"时,使用此 skill 提供视觉判断框架。与 milwaukee-ppt 互补:milwaukee-ppt 管"内容结构 + 品牌规范",本 skill 管"单页视觉判断"。本 skill 是原则参考型,不是硬约束,讲清四原则 + 字体 + 颜色,配示例与建议,灵活应用。
+description: 《写给大家看的设计书》(Robin Williams) 的设计原则浓缩版,用于 PPT/演示文稿场景。当用户做 PPT 时说"这页看起来乱/不对/不好看但不知道为什么"、"帮我优化版式"、"为什么这页不好看"、"对齐/对比/重复/亲密性怎么用"、或要求"按设计原则做 PPT"时,使用此 skill 提供视觉判断框架。与 milwaukee-ppt 互补:milwaukee-ppt 管"内容结构 + 品牌规范",本 skill 管"单页视觉判断"。本 skill 是原则参考型,不是硬约束,讲清四原则 + 字体 + 颜色,配示例与建议,灵活应用。通过 /ppt-design-principles 显式调用。
+disable-model-invocation: true
 ---
 
 # PPT 设计原则参考 (CRAP 四原则)
