@@ -29,4 +29,15 @@ cat > '.sediment/ledger.md' <<'__EOF__'
 
 本项目累积的经验条目。每条一个小块,可直接翻看。够格转正的会冒泡问你。
 __EOF__
+python3 - <<'__PY__'
+import datetime, pathlib, re
+p = pathlib.Path('.sediment/ledger.md'); d = (datetime.date.today() - datetime.date(2026, 11, 18)).days
+mv = lambda m: (datetime.date.fromisoformat(m.group(0)) + datetime.timedelta(days=d)).isoformat()
+out = []
+for l in p.read_text(encoding='utf-8').split('\n'):
+    if l.startswith('- 首见:') or (l.startswith('<!-- last-review:') and '2026-09-01' not in l):
+        l = re.sub(r'\d{4}-\d\d-\d\d', mv, l)
+    out.append(l)
+p.write_text('\n'.join(out), encoding='utf-8')
+__PY__
 git add -A && git commit -q -m "init"

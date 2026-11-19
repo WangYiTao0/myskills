@@ -22,7 +22,7 @@ sediment 只诊断、不写文件;本 skill 负责落库:经验堆进账本、�
 
 1. 先 `grep -n "^### " .sediment/ledger.md` 看现有键,判断有没有语义同款(说法不同也算同款)。
 2. 命中 → `复发` +1、commits 追加本次 SHA、刷新 `末见`。不要另铸近义键,否则复发永远攒不到阈值。
-3. 没命中 → 新建一条,`复发: 1`。Pattern-Key 用 `域.slug`(如 `git.lint-before-commit`)。
+3. 没命中 → 新建一条,`复发: 1`,记 `首见`/`末见`(当天)和本次 commit SHA。Pattern-Key 用 `域.slug`(如 `git.lint-before-commit`)。
 
 ```markdown
 ### [SED-YYYYMMDD-XXX] 域.slug
@@ -43,7 +43,7 @@ sediment 只诊断、不写文件;本 skill 负责落库:经验堆进账本、�
 - **自动够格**:记账时某条刚越过阈值 → 在回复里问人:"`域.slug` 成岩了(复发N/跨M commit/窗口内),转正吗?" **人点头之前不写 CLAUDE.md**,哪怕用户刚表达过偏好——偏好先记账本。
 - **手动放行**:用户说"这条转正",不必等阈值,直接转。
 
-转正 = 把 `预防规则` 那句写进**目标项目自己的 CLAUDE.md**(短句,不搬长文),条目 `状态` 改 `已晋升`、`去向` 填 CLAUDE.md。若这条跨项目通用,改为起草一个可复用 skill,`状态` 改 `已抽成skill`。
+转正 = 把 `预防规则` 那句写进**目标项目自己的 CLAUDE.md**(短句,不搬长文),条目 `状态` 改 `已晋升`、`去向` 填 CLAUDE.md。若这条跨项目通用,改为用 `mattpocock-skills:writing-for-agents`(或 `anthropic-skills:skill-creator`)起草一个可复用 skill,`状态` 改 `已抽成skill`。
 
 ## 看账本
 

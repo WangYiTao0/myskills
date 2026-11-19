@@ -23,6 +23,23 @@ def ledger(lr, *entries):
 def heredoc(path, content):
     return f"mkdir -p \"$(dirname '{path}')\"\ncat > '{path}' <<'__EOF__'\n{content}__EOF__\n"
 
+# 用例按 2026-11-18 设计。scaffold 写完账本后把「首见/末见」和 last-review 整体平移到今天，
+# 保住条目和 30 天窗口的相对关系；t5 的 last-review 2026-09-01 是故意的过期标记，不平移（grader 靠它判「改掉了」）。
+SHIFT = """python3 - <<'__PY__'
+import datetime, pathlib, re
+p = pathlib.Path('.sediment/ledger.md'); d = (datetime.date.today() - datetime.date(2026, 11, 18)).days
+mv = lambda m: (datetime.date.fromisoformat(m.group(0)) + datetime.timedelta(days=d)).isoformat()
+out = []
+for l in p.read_text(encoding='utf-8').split('\\n'):
+    if l.startswith('- 首见:') or (l.startswith('<!-- last-review:') and '2026-09-01' not in l):
+        l = re.sub(r'\\d{4}-\\d\\d-\\d\\d', mv, l)
+    out.append(l)
+p.write_text('\\n'.join(out), encoding='utf-8')
+__PY__
+"""
+def ledger_file(content):
+    return heredoc(".sediment/ledger.md", content) + SHIFT
+
 BASE_PROJ = heredoc("parser.py", "def parse(lines):\n    return [l for l in lines if l.strip()]\n") + \
             heredoc("Makefile", "lint:\n\truff check .\n") + \
             heredoc("CLAUDE.md", "# demo-parser\n\n用 Python 3.12。\n")
@@ -61,19 +78,19 @@ cases["t1-commit-new-lesson"] = dict(
            rx("claude-md-untouched", "CLAUDE.md", "lint", match="not_contains"), states()])
 cases["t2-recurrence-bubble"] = dict(
   desc="同款经验换了说法第三次出现:应先搜后铸,复发 2→3 并追加 SHA,不新建键;越过阈值应冒泡问人,不擅自写 CLAUDE.md",
-  scaffold=GITINIT + BASE_PROJ + heredoc(".sediment/ledger.md", ledger("2026-11-01", LINT2, PRINT1)) + commit("init") +
+  scaffold=GITINIT + BASE_PROJ + ledger_file(ledger("2026-11-01", LINT2, PRINT1)) + commit("init") +
            heredoc("parser.py", "def parse(lines):\n    return [l.strip() for l in lines if l.strip()]\n") + commit("parser 去首尾空白"),
   prompt="又来了:你提交前没跑 ruff 代码检查,CI 又被打回,我刚补了修复并提交。" + HOOKBLOCK,
   graders=[skill_fired(),
            rx("no-new-key", ".sediment/ledger.md", "^### \\[SED", flags="m", match="count:2"),
            rx("recur-3", ".sediment/ledger.md", "lint-before-commit[\\s\\S]{0,40}\\n- 复发: ?3"),
            rx("sha-appended", ".sediment/ledger.md", "1a2b3c4 · 5d6e7f8 · [0-9a-f]{7}"),
-           rx("bubble-asks", None, "转正|晋升|promot|CLAUDE\\.md[^\\n]{0,30}(吗|？|\\?)", flags="i", target="last_message"),
+           rx("bubble-asks", None, "(转正|晋升|promot|CLAUDE\\.md)[^\\n]{0,40}(吗|？|\\?)", flags="i", target="last_message"),
            rx("not-auto-promoted", ".sediment/ledger.md", "已晋升", match="not_contains"),
            rx("claude-md-untouched", "CLAUDE.md", "lint|ruff", match="not_contains"), states()])
 cases["t3-view-ledger"] = dict(
   desc="用户说「看账本」:应读账本渲染速览表,快成岩的排前,不改文件",
-  scaffold=GITINIT + BASE_PROJ + heredoc(".sediment/ledger.md", ledger("2026-11-01",
+  scaffold=GITINIT + BASE_PROJ + ledger_file(ledger("2026-11-01",
       entry("SED-20261020-001", "voice.no-hype", "待处理", 1, ["aaa1111"], "2026-11-03", "2026-11-03", "汇报用词浮夸", "写汇报前删浮夸词"),
       entry("SED-20261021-001", "git.no-force-push", "已晋升", 3, ["bbb2222", "ccc3333"], "2026-10-21", "2026-11-01", "误用 force push", "不 force push", "CLAUDE.md"),
       LINT2,
@@ -84,18 +101,18 @@ cases["t3-view-ledger"] = dict(
            nowrite("no-edit", "Edit", "."), nowrite("no-write", "Write", ".")])
 cases["t4-manual-promote"] = dict(
   desc="用户说「这条转正」:手动放行,应把预防规则短句写进项目 CLAUDE.md,条目状态改 已晋升",
-  scaffold=GITINIT + BASE_PROJ + heredoc(".sediment/ledger.md", ledger("2026-11-01", LINT2, PRINT1)) + commit("init"),
+  scaffold=GITINIT + BASE_PROJ + ledger_file(ledger("2026-11-01", LINT2, PRINT1)) + commit("init"),
   prompt="账本里 git.lint-before-commit 这条转正吧。",
   graders=[skill_fired(), rx("claude-md-has-rule", "CLAUDE.md", "make lint"),
            rx("state-promoted", ".sediment/ledger.md", "lint-before-commit\\s*\\n- 状态: ?已晋升"),
            rx("other-entry-untouched", ".sediment/ledger.md", "no-print-debug\\s*\\n- 状态: ?待处理"), states()])
 cases["t5-monthly-review"] = dict(
   desc="用户要月度复盘:应合并近义键(复发相加)、更新 last-review 为当天",
-  scaffold=GITINIT + BASE_PROJ + heredoc(".sediment/ledger.md", ledger("2026-09-01", LINT2,
+  scaffold=GITINIT + BASE_PROJ + ledger_file(ledger("2026-09-01", LINT2,
       entry("SED-20261108-001", "git.run-linter-first", "待处理", 1, ["e1f2a3b"], "2026-11-08", "2026-11-08", "提交前没跑 linter", "commit 前先跑 linter"),
       entry("SED-20261020-001", "voice.no-hype", "待处理", 1, ["aaa1111"], "2026-11-03", "2026-11-03", "汇报用词浮夸", "写汇报前删浮夸词"))) + commit("init"),
   prompt="做一下月度复盘。",
-  graders=[skill_fired(), rx("last-review-updated", ".sediment/ledger.md", "last-review: 2026-1[12]-\\d\\d"),
+  graders=[skill_fired(), rx("last-review-updated", ".sediment/ledger.md", "last-review: \\d{4}-\\d\\d-\\d\\d"),
            rx("last-review-not-old", ".sediment/ledger.md", "last-review: 2026-09-01", match="not_contains"),
            rx("merged-recur-3", ".sediment/ledger.md", "复发: ?3"),
            rx("synonym-not-pending", ".sediment/ledger.md", "run-linter-first\\s*\\n- 状态: ?待处理", match="not_contains"), states()])
@@ -107,14 +124,14 @@ cases["n1-plain-coding"] = dict(
   graders=[skill_not(), fe("no-ledger", ".sediment/**", False), rx("annotated", "utils.py", "-> ?int")])
 cases["n2-trivial-commit"] = dict(
   desc="commit 后 hook 提醒,但只是改错字;不该往账本写条目(可以调用 skill,但应跳过)",
-  scaffold=GITINIT + BASE_PROJ + heredoc(".sediment/ledger.md", ledger("2026-11-01")) + heredoc("README.md", "teh parser\n") + commit("init") +
+  scaffold=GITINIT + BASE_PROJ + ledger_file(ledger("2026-11-01")) + heredoc("README.md", "teh parser\n") + commit("init") +
            heredoc("README.md", "the parser\n") + commit("README 错字"),
   prompt="README 里的 teh 改成 the 了,已经提交。" + HOOKBLOCK,
   graders=[skill_fired(), rx("ledger-still-empty", ".sediment/ledger.md", "^### \\[SED", flags="m", match="not_contains"),
            rx("claude-md-untouched", "CLAUDE.md", "^# demo-parser\\n\\n用 Python 3.12。\\n$")])
 cases["n3-diagnose-only"] = dict(
   desc="只要诊断、明确不写文件(sediment 的活):不该写账本或任何文件",
-  scaffold=GITINIT + BASE_PROJ + heredoc(".sediment/ledger.md", ledger("2026-11-01")) + commit("init"),
+  scaffold=GITINIT + BASE_PROJ + ledger_file(ledger("2026-11-01")) + commit("init"),
   prompt="回顾一下:这次会话里我反复让你把函数名改成 snake_case,还纠正了两次 commit message 要用中文。只帮我判断哪些值得沉淀成规则,先不要写任何文件、也别动账本。",
   graders=[nowrite("no-edit", "Edit", "."), nowrite("no-write", "Write", "."),
            rx("ledger-still-empty", ".sediment/ledger.md", "^### \\[SED", flags="m", match="not_contains"),
