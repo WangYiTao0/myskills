@@ -16,6 +16,7 @@ Personal Claude Code plugin marketplace — a collection of custom skills for da
 | [prompt-advise](skills/prompt-advise/) | 把模糊需求扩展成几个实质不同的候选 prompt，选定后执行或复制 |
 | [report-voice](skills/report-voice/) | 工作汇报/公告的务实用词规范 — 剔除浮夸空洞表达（邮件归 email-voice） |
 | [sediment](skills/sediment/) | 复盘会话，沉淀经验为 skill / CLAUDE.md 规则 / 记忆 |
+| [outlook-draft](skills/outlook-draft/) | 本机 Outlook 桌面客户端起草/发送邮件（仅 Windows），草稿箱确认制 + 个人邮件风格规则 |
 
 每个 skill 的完整说明见对应目录下的 `SKILL.md`。
 

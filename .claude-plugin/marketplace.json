@@ -81,6 +81,12 @@
       "source": "./skills/wayfinder-github",
       "description": "把存在 GitHub issue 里的 wayfinder 地图画成星图看 — 只读快照喂给 wayfinder-maps 查看器并持续跟随，兼管这套 GitHub adapter 的字段约定(规划方法本身归 wayfinder-maps)",
       "version": "0.1.0"
+    },
+    {
+      "name": "outlook-draft",
+      "source": "./skills/outlook-draft",
+      "description": "通过本机 Outlook 桌面客户端起草/发送邮件(仅 Windows + 已登录的 Outlook 桌面版),草稿先入草稿箱待确认,附 David.Wang 个人邮件风格规则",
+      "version": "0.1.0"
     }
   ]
 }
