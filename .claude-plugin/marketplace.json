@@ -75,6 +75,12 @@
       "source": "./skills/dispatch",
       "description": "调度台：一个会话当指挥，用 cmux 开窗口派票（按难度自动选 cglm/ckimi/opus/fable）、收工核验、派 Opus 审核代理、关票回填地图、看板交接（start / handoff / resume）",
       "version": "0.1.0"
+    },
+    {
+      "name": "ui-review",
+      "source": "./skills/ui-review",
+      "description": "编排独立只读的前端 UI/UX 全面审查（Playwright 实测截图 + Impeccable + Web Design Guidelines + UXUI Audit + Frontend Visual QA），输出 P0-P3 截图证据报告与审核结论行",
+      "version": "0.1.0"
     }
   ]
 }
