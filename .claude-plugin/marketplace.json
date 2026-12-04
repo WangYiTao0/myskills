@@ -81,6 +81,12 @@
       "source": "./skills/ui-review",
       "description": "编排独立只读的前端 UI/UX 全面审查（Playwright 实测截图 + Impeccable + Web Design Guidelines + UXUI Audit + Frontend Visual QA），输出 P0-P3 截图证据报告与审核结论行",
       "version": "0.1.0"
+    },
+    {
+      "name": "work-email",
+      "source": "./skills/work-email",
+      "description": "工作邮件全流程编排：项目识别、回复/新建分流、收件人直属上司抄送解析（绝不越级）、叠加 email-voice 与个人风格精修及公司电脑安全存草稿箱",
+      "version": "0.1.0"
     }
   ]
 }
