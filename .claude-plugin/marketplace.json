@@ -87,6 +87,12 @@
       "source": "./skills/work-email",
       "description": "工作邮件全流程编排：项目识别、回复/新建分流、收件人直属上司抄送解析（绝不越级）、叠加 email-voice 与个人风格精修及公司电脑安全存草稿箱",
       "version": "0.1.0"
+    },
+    {
+      "name": "plain-language",
+      "source": "./skills/plain-language",
+      "description": "通用「说人话」写作与审查规范：覆盖程序说明/报错提示、GitHub Issue/Comment、Commit（英文规范前缀+中文人话）与 Needs you 卡片",
+      "version": "0.1.0"
     }
   ]
 }
