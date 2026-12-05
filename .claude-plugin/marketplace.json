@@ -105,6 +105,12 @@
       "source": "./skills/ppt-review",
       "description": "汇报 PPT 生成后的 AI 审核 — 跑 milwaukee-ppt 审核脚本 + 核对清单（版式/内容量/页序/标题/! 标记），改 md 重新生成，最多两轮后附结果交人审核",
       "version": "0.2.0"
+    },
+    {
+      "name": "visual-explainer",
+      "source": "./skills/visual-explainer",
+      "description": "用单文件交互式 HTML 讲解页（图表、可筛选表格、分步演示）或衔接 ffmpeg-skill 出讲解短片，代替纯 Markdown 文字墙",
+      "version": "0.1.0"
     }
   ]
 }
