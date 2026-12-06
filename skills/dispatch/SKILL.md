@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # 调度台（dispatch）
 
+> **状态说明（已随 `cmux` 退役）**：本技能为历史 `cmux` 多窗口调度台方案（现行 PA 派活入口为 Home Repo `.agents/skills/dispatch`，日常模型路由受 `~/.config/pa/model-routing.json` 默认禁止第三方与 `claude` 约束）。下文 `claude` / `cglm` / `ckimi` 命令仅在用户显式放行或开启 `allow_third_party: true` 且手动调用本历史技能时生效，不再作为默认自动派工策略。
+
 一个会话只做指挥，不写业务代码。活派到 **cmux 新窗口**里的独立 claude 会话去做；
 会话之间用 `SendMessage` 互报；用户只看调度台的**看板**。
 
@@ -35,7 +37,7 @@ cmux new-workspace --name "#N 一句话" --cwd <仓> --command "claude --model <
 cmux read-screen --workspace workspace:<id>      # 起没起来
 ```
 
-**选模型：自动，默认开启**（[用户 2026-09-15]「默认开启 auto model」）。调度台先给这张票定难度、按表选，⛔ 不问用户；派出去后在汇报里写一句「#N 用了 X，因为…」，用户点名「这张用 Y」才覆盖。看板窗口栏写成 `workspace:N (glm|kimi|opus|fable)`，用户一眼看到谁在用什么。
+**选模型：遵循全局模型策略**（`~/.config/pa/model-routing.json` 默认 `{"allow_third_party": false}`，仅放行海外主力池三家 `agy` / `codex` / `copilot`，见 Home Repo `global/model-tiers.md`）。**严禁在未开启第三方开关或未经用户口头放行时自动派 `cglm` / `ckimi` 或 `claude`**；仅当用户显式放行或手动设 `allow_third_party: true` 时，才按下表在对应后端选型。派出去后在汇报里写一句「#N 用了 X，因为…」，用户点名「这张用 Y」才覆盖。看板窗口栏写成 `workspace:N (glm|kimi|opus|fable)`，用户一眼看到谁在用什么。
 
 | 难度 | 长什么样 | 模型 |
 |---|---|---|
