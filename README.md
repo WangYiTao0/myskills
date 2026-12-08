@@ -60,3 +60,7 @@ python3 scripts/validate.py
 ```
 
 校验内容：marketplace.json 与 `skills/` 目录一一对应、SKILL.md 存在且 frontmatter 完整、无游离文件。
+
+## On-Demand Catalog（按需外部 Skills 冷库）
+
+看中的外部好 skills 统一冷备在 [`catalog/`](catalog/README.md)（索引清单 + 完整文件），与 `skills/` 物理隔离、不注册进 `marketplace.json`、不自动加载进日常上下文。需要专项能力时按需读取对应 `catalog/<name>/SKILL.md` 即可。
