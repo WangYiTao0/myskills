@@ -61,7 +61,7 @@
     {
       "name": "sediment-basin",
       "source": "./skills/sediment-basin",
-      "description": "经验账本(累积器)— 持久堆积经验、Pattern-Key 去重、成岩阈值(复发≥3×跨2commit×30天)冒泡转正 CLAUDE.md(顾问诊断归 sediment)",
+      "description": "[已停用归档] 已被 pa-memory 的 HIM 隐式意图矿工替代，仅保留历史查阅，不再触发记账与转正",
       "version": "0.2.0"
     },
     {

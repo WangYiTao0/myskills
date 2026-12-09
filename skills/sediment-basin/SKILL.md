@@ -1,9 +1,11 @@
 ---
 name: sediment-basin
-description: 经验账本(累积器)。把值得沉淀的经验持久记进每项目的 .sediment/ledger.md,按 Pattern-Key 去重、累加复发,达到成岩阈值(默认复发≥3 × 跨2 commit × 30天内)时冒泡请人转正、写进 CLAUDE.md 或抽成新 skill。当 commit 后 hook 提醒记账、用户想累积/查看经验账本、处理转正、做月度复盘,或提到"记进账本""沉积账本""看账本""该转正吗""月度复盘"时使用。与只诊断不落库的 sediment 分工:sediment 出主意,sediment-basin 落库、去重、改文件。
+description: "[已停用归档] 已被 pa-memory 的 HIM 隐式意图矿工替代，仅保留历史查阅，不再触发记账与转正。"
 ---
 
-# 经验账本 · Sediment Basin
+> **[已停用归档]** 本技能已被 `pa-memory` 的 HIM 隐式意图矿工替代，仅保留历史查阅与追溯，不再触发记账与转正。各业务仓既有 `.sediment/ledger.md` 历史账本文件保持原样不删除。
+
+# 经验账本 · Sediment Basin（已停用归档）
 
 sediment 只诊断、不写文件;本 skill 负责落库:经验堆进账本、按 Pattern-Key 去重计数,够格才转正进 CLAUDE.md。
 
