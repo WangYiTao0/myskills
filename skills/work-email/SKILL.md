@@ -52,7 +52,7 @@ python3 -m work_memory.cli resolve-cc <work-memory>/data/org/contacts_cache.json
 ### 第 4 步：叠加规范与个人风格起草 / 精修
 1. 读取 `../email-voice/SKILL.md`，严格执行场景结构（1 对 1 五件套 vs 群发四件套）、收件人语气分档、缓冲词配额与内部信息边界隔离。
 2. 读取 `references/personal-style.md`，对齐用户真实的语言习惯（中英夹杂、称呼、结构密度、落款），不写成千篇一律的模板腔。
-3. **叠加收件人专属档案（按需）**：若第 1 步在 `<pa-memory>/agent-memory/_email_profiles/profiles.json`（或 `profiles.md`）中命中了本次主要收件人，优先叠加该对象的**信息边界（哪些内部细节不该说）、称呼/落款/语气习惯与抄送习惯**；未命中时回退通用 `email-voice` + `personal-style.md`。
+3. **叠加收件人专属档案（按需）**：若第 1 步在 `<pa-memory>/agent-memory/_email_profiles/profiles.json`（或 `profiles.md`）中命中了本次主要收件人，优先叠加该对象的**信息边界（哪些内部细节不该说）、称呼/落款/语气习惯与抄送习惯**；未命中时回退通用 `email-voice` + `personal-style.md`。分人档案仅作风格与边界参考，不得凌驾用户当次明确指示与 `email-voice` 红线；单样本/低频档案慎用。
 4. 核对硬红线：绝不编造 deadline、数字或承诺；用户未给时间节点且场景需要时留空并询问。
 
 ### 第 5 步：安全交付（待发卡片 / 公司电脑存草稿箱）
