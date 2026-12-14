@@ -111,6 +111,12 @@
       "source": "./skills/humanizer-zh",
       "description": "编辑中文文章、评论和文档中的空话、重复及模板化表达，让文字更自然，同时保留事实、确定程度和作者声音（源自 op7418/Humanizer-zh）",
       "version": "1.0.0"
+    },
+    {
+      "name": "in-your-own-words",
+      "source": "./skills/in-your-own-words",
+      "description": "用自己的话复述对用户目标和待解决问题的理解，用于动手前核对意图对齐（纯手动触发 /in-your-own-words，源自 cursor/plugins）",
+      "version": "0.1.0"
     }
   ]
 }

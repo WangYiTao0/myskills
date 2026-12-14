@@ -9,6 +9,7 @@ Personal Claude Code plugin marketplace — a collection of custom skills for da
 | [dispatch](skills/dispatch/) | 调度台 — 一个会话当指挥，cmux 开窗口派票（按难度自动选 cglm/ckimi/opus/fable）、收工核验、Opus 审核、看板交接；换电脑配置见 skills/dispatch/references/setup-new-machine.md |
 | [email-voice](skills/email-voice/) | 工作邮件语气与结构润色 — 区分 1 对 1 与群发场景、收件人分档、缓冲词限量、信息边界与减负口径 |
 | [humanizer-zh](skills/humanizer-zh/) | 中文去 AI 味润色 — 去除空话、重复与模板化表达，保留事实、确定程度与作者声音（源自 op7418/Humanizer-zh） |
+| [in-your-own-words](skills/in-your-own-words/) | 用自己的话复述对用户目标和待解决问题的理解，用于动手前核对意图对齐（纯手动触发 `/in-your-own-words`，源自 cursor/plugins） |
 | [milwaukee-ppt](skills/milwaukee-ppt/) | Milwaukee Tool 工作汇报 PPT 格式与视觉规范 + 实战版式目录 |
 | [monogatari-ppt](skills/monogatari-ppt/) | 《物语系列》风格演出规范 — 逐帧逆向的硬切/字卡/色彩语义规则 + HTML 时间轴模板(文本规则见 monogatari-prose) |
 | [monogatari-prose](skills/monogatari-prose/) | 《物语系列》风格「物语腔」文字程式 — 卡面/台词/独白/三声部句式,只管文字怎么写 |
