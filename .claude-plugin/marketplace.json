@@ -105,6 +105,12 @@
       "source": "./skills/visual-explainer",
       "description": "用单文件交互式 HTML 讲解页（图表、可筛选表格、分步演示）或衔接 ffmpeg-skill 出讲解短片，代替纯 Markdown 文字墙",
       "version": "0.1.0"
+    },
+    {
+      "name": "humanizer-zh",
+      "source": "./skills/humanizer-zh",
+      "description": "编辑中文文章、评论和文档中的空话、重复及模板化表达，让文字更自然，同时保留事实、确定程度和作者声音（源自 op7418/Humanizer-zh）",
+      "version": "1.0.0"
     }
   ]
 }
