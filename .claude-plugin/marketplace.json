@@ -117,6 +117,18 @@
       "source": "./skills/in-your-own-words",
       "description": "用自己的话复述对用户目标和待解决问题的理解，用于动手前核对意图对齐（纯手动触发 /in-your-own-words，源自 cursor/plugins）",
       "version": "0.1.0"
+    },
+    {
+      "name": "reframe",
+      "source": "./skills/reframe",
+      "description": "补齐当前任务的领域专业术语、借用相邻领域的成熟解法与概念，并用新术语重写需求描述（纯手动触发 /reframe，源自 cursor/plugins）",
+      "version": "0.1.0"
+    },
+    {
+      "name": "sharpen",
+      "source": "./skills/sharpen",
+      "description": "把任务往深处挖而不是往大处扩：对标领域顶尖做法、原始材料、方法工具与外部验收标准，重写成更锋利的提示词（纯手动触发 /sharpen，源自 cursor/plugins）",
+      "version": "0.1.0"
     }
   ]
 }

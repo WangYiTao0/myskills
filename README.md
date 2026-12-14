@@ -15,8 +15,10 @@ Personal Claude Code plugin marketplace — a collection of custom skills for da
 | [monogatari-prose](skills/monogatari-prose/) | 《物语系列》风格「物语腔」文字程式 — 卡面/台词/独白/三声部句式,只管文字怎么写 |
 | [ppt-design-principles](skills/ppt-design-principles/) | 《写给大家看的设计书》CRAP 四原则浓缩版 — PPT 单页视觉判断框架 |
 | [prompt-advise](skills/prompt-advise/) | 把模糊需求扩展成几个实质不同的候选 prompt，选定后执行或复制 |
+| [reframe](skills/reframe/) | 补齐领域专业术语并借用相邻领域解法重写需求描述（纯手动触发 `/reframe`，源自 cursor/plugins） |
 | [report-voice](skills/report-voice/) | 工作汇报/公告的务实用词规范 — 剔除浮夸空洞表达（邮件归 email-voice） |
 | [sediment](skills/sediment/) | 复盘会话，沉淀经验为 skill / CLAUDE.md 规则 / 记忆 |
+| [sharpen](skills/sharpen/) | 把任务往深处挖而非往大处扩，对标顶尖做法重写提示词（纯手动触发 `/sharpen`，源自 cursor/plugins） |
 
 每个 skill 的完整说明见对应目录下的 `SKILL.md`。
 
