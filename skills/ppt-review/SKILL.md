@@ -5,11 +5,31 @@ description: 汇报 PPT 生成后的 AI 审核：跑 milwaukee-ppt 的审核脚�
 
 # 汇报 PPT 审核
 
-milwaukee-ppt 生成 pptx 之后、交给人之前的一道**审核**：机械规则交给审核脚本，需要判断的交给下面的核对清单。所有修改都落在 **md 文稿**上，再重新生成；成稿 pptx 不手改（手改会在下次生成时被覆盖）。
+支持两条审核路径，均须守住**反 AI 味与禁纯文字说明表格一票否决硬门禁**：
+
+- **路径 A（默认 · 高审美自由精排稿）**：跑 `uv run --with python-pptx python3 <milwaukee-ppt>/scripts/audit_pptx.py <成稿.pptx> --strict` + **强制渲染每页 PNG 亲眼看图审片** + 过下方「反 AI 味一票否决硬门禁」与核对清单；修改直接落回自由精排生成脚本并重跑渲染复审（≤ 2 轮）。
+- **路径 B（固定格式月报 / 极简快出 MD 生成器稿）**：跑 `review_deck.py <文稿.md> <文稿.pptx>` + 核对清单；所有修改都落在 **md 文稿**上，再重新生成；成稿 pptx 不手改（手改会在下次生成时被覆盖）。
 
 下文 `<milwaukee-ppt>` 指 milwaukee-ppt skill 的目录（本仓库里是 `skills/milwaukee-ppt`）。
 
-## 1. 审核循环
+## 0. 自由精排稿审片与反 AI 味一票否决硬门禁（路径 A 必查）
+
+1. **新版几何与反 AI 味脚本体检**（不依赖 `deck.md`，不误报「正文形状被改过」）：
+   ```bash
+   uv run --with python-pptx python3 <milwaukee-ppt>/scripts/audit_pptx.py <成稿.pptx> --strict
+   ```
+2. **强制渲染看图**（Mac Homebrew LibreOffice 必须带 `FONTCONFIG_FILE` 以正确渲染中文字体）：
+   ```bash
+   FONTCONFIG_FILE=/opt/homebrew/etc/fonts/fonts.conf soffice --headless --convert-to pdf --outdir <目录> <成稿.pptx>
+   pdftoppm -png -r 150 <目录>/<文件名>.pdf <目录>/slide
+   ```
+3. **一票否决硬门禁（命中任一条即判 P1 高危，必须打回重做）**：
+   - **反 AI 卡片套娃 / 卡片墙**：大卡片套小卡片、白框+灰边+顶部 3px 彩色条三件套、4+ 等宽矩形卡片墙、满屏圆角胶囊标签（Pill Badges）、底部浅红底左红条提示盒。
+   - **禁纯文字说明表格**：用灰线纯文字表格介绍系统定位、业务范围或长句对比（必须改为视觉化架构/边界示意图 + 零边框双栏摘要）。
+   - **官模硬伤未修**：顶部 `idx=0/10` 标题右贴边（>13.05"）、任意新建形状残留 `p:style` 默认外阴影、正文 `<10pt` 蚂蚁字、孤字尾行或中文字体缺失。
+   - **红色失控或节奏复读**：内容区红面积 > 5%（建议 ≤ 2–4%）、相邻两页版式骨架完全雷同、无 3 秒扫读唯一视觉焦点。
+
+## 1. 审核循环（路径 B：MD 生成器稿）
 
 一**轮** = 跑脚本 → 过清单 → 改 md → 重新生成。最多两轮。
 

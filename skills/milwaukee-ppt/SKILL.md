@@ -34,7 +34,20 @@ description: Milwaukee Tool 工作汇报 PPT 的格式、视觉规范与 pptx �
 
 ---
 
-## 生成 pptx
+## 双通道制作架构（先分流，再动手）
+
+本 skill 明确区分两条制作通道，**正式汇报默认走主通道**，严禁再把复杂架构/对比硬塞进 12 槽位卡片或纯文字表：
+
+1. **主通道（默认 · 高审美无框自由精排 + 混合透明图示）**：适用于管理层汇报、项目汇报、需求沟通、方案评审等所有正式场景。
+   - **100% 原生可编辑骨架**：基于 `assets/MS_Template.pptx`（Layout 0）与 `scripts/ppt_kit.py`，用 `uv run --with python-pptx` 绘制无框编辑级文字、发丝线、Hero 数字与短锚点色条。
+   - **官模硬修补（必做）**：① `fill_banner_titles()` 复用 `idx=0/10` 并将右缘对齐正文区 **`12.77"`**（消除原模板贴死 `13.33"` 右边与文字外阴影）；② 所有新建形状必调 `make_flat_shape()` 删 `<p:style>` + 设 `shadow.inherit = False` + 写空 `<a:effectLst/>` 彻底消灭脏黑默认外阴影。
+   - **混合高精视觉组件**：复杂架构/拓扑/边界/泳道图用 HTML+CSS+SVG 经本机 Chrome Headless 3x 渲染为透明 RGBA PNG（`ppt_kit.render_html_png`）精准嵌入；数据图表用 `matplotlib` 300 DPI `transparent=True`（Gray + Single `#DB011C` Accent，直接标数、无冗余框线）。
+   - **强制体检与看图闭环**：跑 `uv run --with python-pptx python3 scripts/audit_pptx.py <输出.pptx> --strict`（0 高危），再用 `FONTCONFIG_FILE=/opt/homebrew/etc/fonts/fonts.conf soffice --headless --convert-to pdf` + `pdftoppm -png -r 150` 逐页转图并亲眼审片。
+2. **快出通道（降级专用 · 12 槽位 MD 生成器 `scripts/generate_ppt.py`）**：**仅用于固定格式月报（`month: YYYY-MM`）或明确要求极简快出的场景**；保留 `review_deck.py <md> <pptx>` 校验与全部月报回归兼容。
+
+---
+
+## 生成 pptx（固定格式月报 / 极简快出专用通道）
 
 生成器 `scripts/generate_ppt.py`（路径相对本 skill 目录，默认模板 `assets/MS_Template.pptx`）：
 
@@ -176,7 +189,9 @@ python3 scripts/generate_ppt.py <文稿.md> [-o 输出.pptx]
 
 绝大多数页面只用 `#DB011C / #1A1A1A / #6B6B6B / #E5E5E5 / #FFFFFF`。可选扩展色与撞色判断见 `references/design-system.md`。
 
-**必须避免**：中明度纯蓝（`#2B5BB5`/`#1E90FF`）、亮绿/亮紫/亮粉/青绿；渐变/阴影/发光/毛玻璃（工业 flat 风）；三种以上强色相。
+**配色比例与反 AI 味硬红线（Milwaukee 65 / 30 / 5 法则）**：
+- 因官模顶部红 Banner 已占约 6%–7% 红色视觉面积，**内容区严格执行 65%–70% 纯白留白 : 25%–30% 炭黑/中性灰骨架（正文推荐 `#1F2328` 替代纯黑）: ≤ 2%–4% 品牌红 `#DB011C` 手术刀点缀**。
+- **必须避免**：中明度纯蓝（`#2B5BB5`/`#1E90FF`）、亮绿/亮紫/亮粉/青绿；渐变/阴影/发光/毛玻璃（工业 flat 风）；三种以上强色相；**严禁 Tailwind/SaaS 卡片套娃、圆角胶囊标签堆砌、底部浅红底左红条提示盒、以及用纯文字说明表格充当系统/对象介绍主视觉**（完整 12 条黑名单见 `ppt-design-principles`）。
 
 ### 6.3 红色纪律
 
@@ -220,7 +235,7 @@ python3 scripts/generate_ppt.py <文稿.md> [-o 输出.pptx]
 ## 7. 内容硬约束
 
 - **每节一个核心信息**：禁止多议题混搭，超载即拆页；bullet list 是最后选择，优先大数字 / 对比 / 时间线 / 流程。
-- **禁用元素**：Emoji 占位符（📷 📊 📈）；两栏 bullet 堆砌；单节 4+ bullet 段落；SmartArt 方框+箭头；空话套话（"在领导关怀下"）；画饼词汇（"打造"、"赋能"、"未来可期"、"展望"）。
+- **禁用元素**：Emoji 占位符（📷 📊 📈）；两栏 bullet 堆砌；单节 4+ bullet 段落；SmartArt 方框+箭头；**纯文字说明表格（非数值多维对比一律改为架构图 + 无框双栏摘要）**；AI 圆角卡片套娃 / 圆角胶囊标签 / 浅红底左红条提示盒；空话套话（"在领导关怀下"）；画饼词汇（"打造"、"赋能"、"未来可期"、"展望"）。
 
 ---
 
@@ -238,5 +253,5 @@ python3 scripts/generate_ppt.py <文稿.md> [-o 输出.pptx]
 - `references/layouts.md` + `references/layouts/<版式>.md`：生成器版式总览与 12 版式字段/字号/形状名
 - `references/project-report.md`：项目汇报模式 §1–§3 完整规则
 - `references/template-contract.md` / `references/before-after.md` / `references/design-system.md` / `references/layout-patterns.md`：占位框契约、对比页契约、扩展色与组合、已验证案例
-- `scripts/`：`generate_ppt.py` / `inspect_ppt.py` / `review_deck.py` / `README.md`
+- `scripts/`：`ppt_kit.py`（自由精排与 3x 透明图示库）/ `audit_pptx.py`（新版通用几何与反 AI 味体检）/ `generate_ppt.py`（月报/快出通道）/ `inspect_ppt.py` / `review_deck.py` / `README.md`
 - `examples/demo/deck.md`：全 12 版式虚构示例；`tests/run_all.py`：全量测试；`assets/`：模板、Logo、PDCA 图标
